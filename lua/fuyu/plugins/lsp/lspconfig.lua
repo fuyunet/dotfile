@@ -61,6 +61,12 @@ return {
 			severity_sort = true,
 		})
 
+		-- vim.lsp.config("tsgo", {
+		-- 	capabilities = capabilities,
+		-- 	filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
+		-- })
+		-- vim.lsp.enable("tsgo")
+
 		vim.lsp.config("tailwindcss", {
 			capabilities = capabilities,
 			settings = {
@@ -84,18 +90,18 @@ return {
 
 		vim.lsp.config("svelte", {
 			capabilities = capabilities,
-			on_attach = function(client, bufnr)
-				vim.api.nvim_create_autocmd("BufWritePost", {
-					pattern = { "*.js", "*.ts" },
-					callback = function(ctx)
-						if ctx.file and client.notify then
-							client.notify("$/onDidChangeTsOrJsFile", { uri = vim.uri_from_fname(ctx.file) })
-						end
-					end,
-					group = vim.api.nvim_create_augroup("LspSvelteFix", { clear = true }),
-					buffer = bufnr,
-				})
-			end,
+			-- on_attach = function(client, bufnr)
+			-- 	vim.api.nvim_create_autocmd("BufWritePost", {
+			-- 		pattern = { "*.js", "*.ts" },
+			-- 		callback = function(ctx)
+			-- 			if ctx.file and client.notify then
+			-- 				client.notify("$/onDidChangeTsOrJsFile", { uri = vim.uri_from_fname(ctx.file) })
+			-- 			end
+			-- 		end,
+			-- 		group = vim.api.nvim_create_augroup("LspSvelteFix", { clear = true }),
+			-- 		buffer = bufnr,
+			-- 	})
+			-- end,
 		})
 		vim.lsp.enable("svelte")
 

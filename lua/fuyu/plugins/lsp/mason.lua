@@ -28,6 +28,7 @@ return {
 			-- list of servers for mason to install
 			ensure_installed = {
 				"ts_ls", -- typescript
+				-- "tsgo", -- typescript
 				"eslint", -- typescript
 				"html", -- html
 				"cssls", -- css
@@ -45,8 +46,8 @@ return {
 				"prettierd", -- prettier but faster
 				"stylua", -- lua formatter
 				"flake8", -- python linter
-				"pylint", -- python linter
-				"black", -- python formatter
+				-- "pylint", -- python linter
+				-- "black", -- python formatter
 				-- "eslint_d", -- js/ts linter
 				"phpstan", -- php linter
 				"easy-coding-standard", -- php formatter

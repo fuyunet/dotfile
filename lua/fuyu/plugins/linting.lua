@@ -14,12 +14,6 @@ return {
 			python = { "pylint", "flake8" },
 		}
 
-		-- local eslint = lint.linters.eslint_d
-		-- eslint.args = {
-		-- 	"--flag",
-		-- 	"unstable_ts_config",
-		-- }
-
 		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
 
 		vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
@@ -29,7 +23,7 @@ return {
 			end,
 		})
 
-		vim.keymap.set("n", "<leader>l", function()
+		vim.keymap.set("n", "<leader>lf", function()
 			lint.try_lint()
 		end, { desc = "Trigger linting for current file" })
 	end,

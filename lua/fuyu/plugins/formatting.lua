@@ -28,7 +28,7 @@ return {
 				-- lsp_fallback = true,
 				lsp_format = "first",
 				async = false,
-				timeout_ms = 1000,
+				timeout_ms = 2000,
 				filter = function(client)
 					return client.name == "eslint"
 				end,
