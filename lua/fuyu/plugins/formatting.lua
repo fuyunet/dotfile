@@ -24,23 +24,26 @@ return {
 				php = { "easy-coding-standard" },
 				python = { "black" }, -- isort could be used too
 			},
-			format_on_save = {
-				-- lsp_fallback = true,
-				lsp_format = "first",
-				async = false,
-				timeout_ms = 2000,
-				filter = function(client)
-					return client.name == "eslint"
-				end,
-			},
-		})
+		format_on_save = {
+			-- lsp_fallback = true,
+			lsp_format = "first",
+			async = false,
+			-- ESLint's "fix all" (especially with type-aware @typescript-eslint
+			-- rules) can easily exceed a couple of seconds on the first save
+			-- after the server starts. Give it a generous budget.
+			timeout_ms = 8000,
+			filter = function(client)
+				return client.name == "eslint"
+			end,
+		},
+	})
 
-		vim.keymap.set({ "n", "v" }, "<leader>mp", function()
-			conform.format({
-				lsp_fallback = true,
-				async = false,
-				timeout_ms = 1000,
-			})
-		end, { desc = "Format file or range (in visual mode)" })
+	vim.keymap.set({ "n", "v" }, "<leader>mp", function()
+		conform.format({
+			lsp_fallback = true,
+			async = false,
+			timeout_ms = 8000,
+		})
+	end, { desc = "Format file or range (in visual mode)" })
 	end,
 }
